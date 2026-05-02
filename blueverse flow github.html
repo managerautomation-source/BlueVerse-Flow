@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Driven Operations Platform – Business Flows</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f7fa; }
+  h1 { text-align: center; color: #222; }
+  .tabs { display: flex; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .tab { background: #e0e0e0; padding: 10px 20px; margin: 5px; border-radius: 20px; cursor: pointer; font-weight: 600; color: #333; }
+  .tab.active { background: #1a73e8; color: white; }
+  .diagram-container { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .mermaid { display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<h1>🚀 AI-Driven Operations Platform<br>End‑to‑End Business Flows</h1>
+<div class="tabs" id="tabs"></div>
+<div class="diagram-container">
+  <div class="mermaid" id="diagram"></div>
+</div>
+
+<script>
+mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' } });
+
+const flows = {
+  "Vehicle Wash": `graph TD
+    S1["1. Vision / Scope<br/>Tunnel, Rollover, Manual, Robotics"]
+    S2["2. Business Development<br/>Leads, CRM, Contracts"]
+    S3["3. Site Survey & Feasibility<br/>Traffic, Utilities, Layout"]
+    S4["4. Implementation<br/>Civil, Manpower, Budget, IoT"]
+    S5["5. Site Operation"]
+    S6["6. Reports & Analytics<br/>OPS, Financial, ESG, BI"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    subgraph modules5 [Operation Modules]
+      direction LR
+      M1[POS & Billing]
+      M2[Queue Management]
+      M3[Execution (Job Cards)]
+      M4[Post-Wash Quality]
+      M5[Service Books/Warranty]
+      M6[Equipment IoT]
+      M7[Staff Productivity]
+      M8[Idle Time & Downtime]
+      M9[Utility Monitoring]
+      M10[Inventory Management]
+      M11[Vision AI & Video]
+      M12[SOP Management]
+      M13[ESG Platform]
+      M14[Revenue & Expense]
+      M15[HR, IR, Admin Control]
+      M16[Field Service (Maint.)]
+      M17[Accident Management]
+      M18[Compliance Renewal]
+      M19[SaaS Multi-Tenancy]
+      M20[Project Management]
+    end
+    S5 --- modules5`,
+
+  "Detailing Studios": `graph TD
+    S1["1. Vision / Scope<br/>Interior, Exterior, PPF, Ceramic"]
+    S2["2. Business Development<br/>Leads, CRM, Contracts"]
+    S3["3. Site Survey & Feasibility<br/>Bay, Lighting, Environment"]
+    S4["4. Implementation<br/>Fit-out, Equipment, Manpower"]
+    S5["5. Site Operation"]
+    S6["6. Reports & Analytics<br/>OPS, Financial, ESG, Customer"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    subgraph modules5 [Detailing Modules]
+      direction LR
+      M1[POS & Billing (Deposits)]
+      M2[Booking / Queue Calendar]
+      M3[Execution (Job Cards)]
+      M4[Quality Inspections]
+      M5[Warranty (Ceramic/PPF)]
+      M6[Equipment (Polishers, IR)]
+      M7[Staff Productivity]
+      M8[Idle Time & Downtime]
+      M9[Utility Monitoring]
+      M10[Inventory (Chemicals)]
+      M11[Vision AI (Before/After)]
+      M12[SOP Management]
+      M13[ESG Platform (VOC, Waste)]
+      M14[Revenue & Expense]
+      M15[HR, IR, Admin Control]
+      M16[Field Service (Maint.)]
+      M17[Accident Management]
+      M18[Compliance Renewal]
+      M19[SaaS / Project Mgmt]
+    end
+    S5 --- modules5`,
+
+  "Wash on the Go": `graph TD
+    S1["1. Vision / Scope<br/>Mobile Wash Business"]
+    S2["2. Business Development<br/>Corporate Contracts, CRM"]
+    S3["3. Site Survey (Hub/Depot)"]
+    S4["4. Implementation<br/>Van kitting, Hub setup, IoT"]
+    S5["5. Site Operation"]
+    S6["6. Reports & Analytics<br/>OPS, Financial, ESG, Customer"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    subgraph modules5 [Mobile Modules]
+      direction LR
+      M1[POS & Billing (App)]
+      M2[Dispatch Queue]
+      M3[Execution (Job Cards)]
+      M4[On‑site Quality]
+      M5[Service Books]
+      M6[Mobile Equipment IoT]
+      M7[Staff Productivity]
+      M8[Idle Time & Downtime]
+      M9[Utility (Fuel, Water)]
+      M10[Inventory (Van Stock)]
+      M11[Field Service (Maint.)]
+      M12[SOP Management]
+      M13[ESG Platform]
+      M14[Revenue & Expense]
+      M15[Accident Management]
+      M16[Compliance Renewal]
+      M17[SaaS / Project Mgmt]
+    end
+    S5 --- modules5`,
+
+  "Product Sales": `graph TD
+    S1["1. Vision / Scope<br/>Chemicals, Equipment, Spare Parts"]
+    S2["2. Business Development<br/>Distributor/Retailer Leads, CRM"]
+    S3["3. Site Survey (Store/Warehouse)"]
+    S4["4. Implementation<br/>Store fit‑out, Shelving, POS"]
+    S5["5. Site Operation"]
+    S6["6. Reports & Analytics<br/>Sales, Inventory, Financial"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    subgraph modules5 [Sales Modules]
+      direction LR
+      M1[POS & Billing (e‑commerce)]
+      M2[Inventory (Warehouse)]
+      M3[Warranty & Returns]
+      M4[Staff Productivity]
+      M5[Revenue & Expense]
+      M6[Field Service (Installations)]
+      M7[Accident Management]
+      M8[Compliance Renewal]
+      M9[SaaS / Project Mgmt]
+      M10[ESG (Product lifecycle)]
+    end
+    S5 --- modules5`,
+
+  "B2B (Dealer/OEM)": `graph TD
+    S1["1. Vision / Scope<br/>Define B2B Wash/Detailing"]
+    S2["2. Business Development<br/>OEM/Dealer Leads, Contract Models"]
+    S3["3. Site Survey (Dealer Bay)"]
+    S4["4. Implementation<br/>Bay setup, DMS integration"]
+    S5["5. Site Operation"]
+    S6["6. Reports & Analytics<br/>Contract, Fleet, ESG, Profitability"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    subgraph modules5 [B2B Modules]
+      direction LR
+      M1[POS & Fleet Billing]
+      M2[Queue (Priority)]
+      M3[Job Cards (PDI, Loaner)]
+      M4[Quality & Warranty]
+      M5[Contract Usage Tracking]
+      M6[Equipment IoT]
+      M7[Inventory (Chemicals)]
+      M8[Revenue & Expense]
+      M9[ESG Reports (Fleet)]
+      M10[Compliance Renewal]
+      M11[SaaS / Project Mgmt]
+    end
+    S5 --- modules5`,
+
+  "B2G (Government)": `graph TD
+    S1["1. Vision / Scope<br/>Government Wash Services"]
+    S2["2. Business Development<br/>Tender/RFQ, Vendor Registration"]
+    S3["3. Site Survey (Govt Depot)"]
+    S4["4. Implementation<br/>Secure bay, Govt IT compliance"]
+    S5["5. Site Operation"]
+    S6["6. Reports & Analytics<br/>Government Audit, Compliance, OPS"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+    subgraph modules5 [B2G Modules]
+      direction LR
+      M1[POS & PO Billing]
+      M2[Queue (Priority/SLA)]
+      M3[Job Cards]
+      M4[Quality Checks]
+      M5[Data Residency & Audit]
+      M6[Equipment IoT]
+      M7[Inventory]
+      M8[Revenue & Expense]
+      M9[ESG Reports]
+      M10[Compliance Renewal]
+      M11[Accident Management]
+      M12[SaaS / Project Mgmt]
+    end
+    S5 --- modules5`
+};
+
+// Build tabs and load first diagram
+const tabContainer = document.getElementById('tabs');
+const diagramDiv = document.getElementById('diagram');
+let currentKey = "Vehicle Wash";
+
+Object.keys(flows).forEach(key => {
+  const tab = document.createElement('div');
+  tab.className = 'tab';
+  tab.textContent = key;
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentKey = key;
+    diagramDiv.innerHTML = flows[key];
+    mermaid.init(undefined, diagramDiv);
+  });
+  tabContainer.appendChild(tab);
+});
+
+// Select first tab
+document.querySelector('.tab').classList.add('active');
+diagramDiv.innerHTML = flows[currentKey];
+mermaid.init(undefined, diagramDiv);
+</script>
+</body>
+</html>
